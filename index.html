@@ -1,112 +1,204 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="escuro">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Impostor - Party Game</title>
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <!-- SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IFMAKER - Laboratório de Fabricação e Prototipagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="na-tela-inicio">
+<body>
 
-    <main class="container">
-        <header>
-            <h1>Impostor</h1>
-            <button id="btn-tema" class="btn-tema-toggle" aria-label="Alternar Tema">🌙</button>
-        </header>
+  <!-- SEÇÃO 1: HEADER & HERO -->
+  <header id="inicio" class="hero-section">
+    <nav class="navbar container">
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">INÍCIO</a></li>
+        <li><a href="equipamentos.html">EQUIPAMENTOS</a></li>
+      </ul>
 
-        <section id="tela-config" class="tela ativa">
-            <h2>Jogadores</h2>
-            <div class="grupo-input">
-                <input type="text" id="input-jogador" placeholder="Nome do jogador" maxlength="15" autocomplete="off">
-                <button type="button" class="btn-acao" id="btn-add-jogador">
-                    <i class="ph ph-plus"></i> Add
-                </button>
-            </div>
-            
-            <div class="lista-jogadores" id="lista-jogadores"></div>
+      <a href="index.html" class="logo">
+        <img src="img/logo-cabecalho-referencia.png" alt="IFMAKER" class="logo-header-img-png">
+      </a>
 
-            <h2>Categorias de Palavras</h2>
-            <div class="grid-categorias" id="container-categorias">
-                <label class="opcao-checkbox"><input type="checkbox" value="comida" checked><span>Comida</span></label>
-                <label class="opcao-checkbox"><input type="checkbox" value="famosos" checked><span>Famosos</span></label>
-                <label class="opcao-checkbox"><input type="checkbox" value="objetos" checked><span>Objetos</span></label>
-                <label class="opcao-checkbox"><input type="checkbox" value="profissao" checked><span>Profissão</span></label>
-                <label class="opcao-checkbox"><input type="checkbox" value="lugares" checked><span>Lugares</span></label>
-                <label class="opcao-checkbox"><input type="checkbox" value="animais" checked><span>Animais</span></label>
-            </div>
+      <ul class="nav-links">
+        <li><a href="explore.html">EXPLORE</a></li>
+        <li><a href="agendamento.html" class="btn-primary">AGENDAR | RESERVAR</a></li>
+      </ul>
+    </nav>
 
-            <h2>Modo de Jogo</h2>
-            <div class="opcoes-container">
-                <label class="opcao-toggle">
-                    <span>Dica para o Impostor</span>
-                    <input type="checkbox" id="chk-dicas" checked>
-                </label>
-            </div>
+    <div class="hero-content container">
+      <p class="hero-top-text">Transforme<br>todas as suas</p>
+      
+      <div class="hero-center-composition">
+        <h1 class="hero-bg-word">IDEIAS</h1>
+        <img src="img/bracomecanico.png" alt="Braço Mecânico Robótico" class="hero-robot-arm-png">
+      </div>
 
-            <button class="btn-primario" id="btn-iniciar" disabled>
-                Iniciar Jogo <i class="ph ph-play"></i>
-            </button>
-        </section>
+      <p class="hero-bottom-text">em <strong>REALIDADE.</strong></p>
+    </div>
+  </header>
 
-        <section id="tela-passar" class="tela">
-            <div class="centralizado">
-                <div id="cartao-touch" class="cartao-revelar-total">
-                    <div id="conteudo-cartao-padrao" class="cartao-estado">
-                        <span class="vez-de-label">Vez de:</span>
-                        <div class="nome-da-vez" id="nome-jogador-vez">Nome</div>
-                        <div class="instrucao-toque">
-                            <i class="ph ph-hand-finger"></i>
-                            <p>Segure para revelar</p>
-                        </div>
-                    </div>
-                    <div id="conteudo-cartao-secreto" class="cartao-estado" style="display: none;"></div>
-                </div>
+  <!-- SEÇÃO 2: PILARES (FAIXA ESCURA) -->
+  <section class="pillars-section">
+    <div class="container pillars-grid">
+      <div class="pillar-item">
+        <img src="img/blueprint.png" alt="Prototipagem" class="pillar-img">
+        <div class="pillar-text">
+          <h3>PROTOTIPAGEM</h3>
+          <p>Experimente, erre e ajuste. O laboratório é o espaço para tirar ideias do papel e validá-las.</p>
+        </div>
+      </div>
 
-                <button class="btn-primario btn-proximo-fixo" id="btn-proximo">
-                    Próximo Jogador <i class="ph ph-arrow-right"></i>
-                </button>
-            </div>
-        </section>
+      <div class="pillar-item">
+        <img src="img/impressora-ender6.png" alt="Impressão 3D" class="pillar-img">
+        <div class="pillar-text">
+          <h3>IMPRESSÃO 3D</h3>
+          <p>Crie protótipos e peças personalizadas, testando formas e encaixes antes da versão final.</p>
+        </div>
+      </div>
 
-        <section id="tela-discussao" class="tela">
-            <div class="centralizado">
-                <h2>Mesa de Discussão</h2>
-                <p class="texto-discussao">Debatam, façam perguntas e defendam seus palpites. Quem é o mentiroso?</p>
-                
-                <div class="painel-decorativo">
-                    <p><i class="ph ph-microphone"></i> Quem inicia falando:</p>
-                    <span id="jogador-inicial">Nome</span>
-                </div>
+      <div class="pillar-item">
+        <img src="img/cortealaser.png" alt="Corte a laser" class="pillar-img">
+        <div class="pillar-text">
+          <h3>CORTE A LASER</h3>
+          <p>Transforme desenhos digitais em peças físicas, de maquetes a componentes para o seu projeto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                <button class="btn-primario" id="btn-encerrar-rodada">
-                    Encerrar e Revelar <i class="ph ph-gavel"></i>
-                </button>
-            </div>
-        </section>
+  <!-- SEÇÃO 3: SOBRE O IFMAKER -->
+  <section class="about-section">
+    <div class="container about-grid">
+      <div class="about-content">
+        <h2>
+          AQUI, VOCÊ<br>
+          TRANSFORMA<br>
+          SUAS IDEIAS EM<br>
+          <span class="highlight-green">REALIDADE.</span>
+        </h2>
+        <p>
+          O <strong>IFMAKER</strong> é um espaço de inovação, criatividade e experimentação 
+          do Instituto Federal de São Paulo (IFSP), que possui o objetivo de 
+          incentivar a aprendizagem, a criatividade, compartilhar 
+          conhecimentos e desenvolver soluções para a sociedade.
+        </p>
+      </div>
 
-        <!-- TELA 4: REVELAÇÃO FINAL -->
-        <section id="tela-fim" class="tela">
-            <h2>Fim da Rodada</h2>
-            <div class="resultado-final">
-                <p>O Impostor era: <span id="revelacao-impostor">Nome</span></p>
-                <p>A palavra era: <span id="revelacao-palavra">Palavra</span></p>
-                <!-- Container com ID para ser ocultado pelo JS caso não haja dica -->
-                <p id="container-dica-final">A dica era: <span id="revelacao-dica">Dica</span></p>
-            </div>
-            <button class="btn-primario" id="btn-jogar-novamente">
-                Jogar Novamente <i class="ph ph-arrows-counter-clockwise"></i>
-            </button>
-            <button class="btn-secundario" id="btn-voltar-menu">
-                <i class="ph ph-gear"></i> Alterar Configurações
-            </button>
-        </section>
-    </main>
+      <div class="about-visual">
+        <img src="img/busto-com-fundo-cinza.png" alt="Escultura IFMAKER" class="about-statue-img">
+      </div>
+    </div>
+  </section>
 
-    <script src="banco.js"></script>
-    <script src="code.js"></script>
+  <!-- SEÇÃO 4: REGRAS DA CASA & REGULAMENTO -->
+  <section id="regras" class="rules-section">
+    <div class="container">
+      <div class="rules-header">
+        <h2>Venha conhecer as regras da casa!</h2>
+        <p>Descubra como fazemos a mágica acontecer</p>
+
+        <div class="rules-showcase">
+          <img src="img/objetos-criativos.png" alt="Objetos Criativos Impressos em 3D">
+        </div>
+      </div>
+
+      <article class="regulation-card">
+        <div class="regulation-inner">
+          <h3>REGULAMENTO DO LABORATÓRIO</h3>
+          <h4>REGRAS GERAIS</h4>
+
+          <h5>CAPÍTULO I – DAS NORMAS GERAIS E DE ORGANIZAÇÃO</h5>
+          <p>1.1 O agendamento do uso do laboratório deve ser feito com antecedência (alguns dias), informando: a atividade a ser realizada, os materiais e equipamentos que serão utilizados, o tempo necessário, a quantidade de pessoas, o nome e o prontuário do responsável, e a data pretendida.</p>
+          <p>1.2 Para autorização do uso do espaço em eventos, feiras, exposições, palestras, inaugurações, cerimônias e atividades semelhantes, a responsabilidade pelo laboratório e por sua organização será de quem solicitou o uso, e essa solicitação deverá ser feita ao coordenador do estágio ou aos estagiários.</p>
+          <p>1.3 Os laboratórios poderão ser utilizados pelos usuários, os quais assumem suas responsabilidades e deveres, incluindo a organização e a preservação do espaço.</p>
+          <p>1.4 É dever do usuário solicitar o uso do laboratório ao coordenador do estágio ou aos estagiários, informando qual horário e qual atividade será desenvolvida no laboratório.</p>
+          <p>1.5 Ao encontrar algum equipamento danificado ou quebrado, é dever do usuário informar o coordenador do estágio ou os estagiários sobre o ocorrido.</p>
+          <p>1.6 No início e no fim das atividades realizadas no laboratório, deverá ser feita a conferência dos materiais e equipamentos utilizados.</p>
+          <p>1.7 Havendo qualquer divergência na conferência dos materiais e/ou equipamentos, isso deve ser informado ao coordenador do estágio ou aos estagiários.</p>
+          <p>1.8 É dever do usuário realizar a limpeza do ambiente ao final de qualquer atividade realizada no laboratório.</p>
+
+          <h5>Regras Adicionais</h5>
+          <ul>
+            <li>Sempre desligar e limpar os equipamentos após a utilização. Não é permitido deixar nenhum equipamento em funcionamento sem supervisão, salvo aviso prévio ao coordenador do estágio ou aos estagiários;</li>
+            <li>Antes de sair, é dever do usuário organizar todo o espaço utilizado, incluindo o descarte correto de materiais que não possam ser reaproveitados e o descarte correto do lixo (nunca no chão);</li>
+            <li>Ao utilizar materiais de impressão (filamentos, materiais de corte a laser, entre outros), tudo o que for aberto deve ser identificado na embalagem/caixa com a data de abertura;</li>
+            <li>Antes de abrir um material novo, o usuário deve sempre procurar e reaproveitar primeiro os materiais já abertos;</li>
+            <li>Caso não seja possível reaproveitar um material, o usuário deve avisar os estagiários sobre qual material foi descartado;</li>
+            <li>Qualquer item encontrado no chão ou próximo aos equipamentos, sem identificação do motivo de estar fora do lugar, será descartado.</li>
+          </ul>
+
+          <h5>CAPÍTULO II – OBJETIVO DESTE LABORATÓRIO</h5>
+          <p>2.1 É objetivo do laboratório servir como instrumento de ensino, aprendizado, pesquisa e extensão, proporcionando ambiente adequado para a realização de atividades curriculares e extracurriculares, sejam estas direcionadas aos alunos ou à comunidade externa.</p>
+
+          <h5>CAPÍTULO III – DO FUNCIONAMENTO E USO DO LABORATÓRIO</h5>
+          <p>3.10 Como regras para uso e funcionamento do laboratório, determina-se:</p>
+          <ol type="I">
+            <li>É proibido comer, beber ou fumar no Laboratório;</li>
+            <li>É proibido o uso de aparelho celular, aparelho eletrônico ou sonoro, para fins de entretenimento, durante as atividades e aulas práticas no Laboratório;</li>
+            <li>É proibida a armazenagem de qualquer tipo de material estranho ao laboratório;</li>
+            <li>É vedada a retirada de ferramentas, equipamentos/vidrarias do interior do Laboratório, salvo em casos autorizados pelos responsáveis;</li>
+            <li>É proibida a retirada de cabos (energia, periféricos e rede) dos computadores para uso em outros equipamentos;</li>
+            <li>Proibido jogos eletrônicos, exceto com autorização do responsável.</li>
+          </ol>
+          <p>3.11 Para a utilização dos materiais e/ou equipamentos disponíveis no laboratório, o usuário deverá apresentar habilidade técnica para utilização do mesmo, bem como autorização do seu responsável legal, quando aplicável.</p>
+          <p>3.16 Não será permitido o empréstimo ou uso de equipamentos e ferramentas do laboratório em ambientes externos.</p>
+          <p>3.17 Será permitido o empréstimo de materiais disponibilizados pelo laboratório, como arduino, resistores e outros componentes; entretanto, a solicitação de empréstimo deverá ser realizada junto ao coordenador do estágio ou aos estagiários, estando os usuários obrigados a substituir ou reparar o equipamento/material que tenha sofrido algum dano ou avaria.</p>
+
+          <h5>CAPÍTULO IV – DA SEGURANÇA DO LABORATÓRIO</h5>
+          <p>4.1 Como regras de segurança do laboratório, determina-se:</p>
+          <ol type="I">
+            <li>É obrigatório o uso de EPI (Equipamentos de Proteção Individual) no laboratório, sendo de total responsabilidade do usuário a aquisição e zelo pelo próprio equipamento;</li>
+            <li>Cada equipamento retém normas de segurança previstas pelo fabricante; portanto, todo usuário tem a obrigação de seguir todos os procedimentos impostos, bem como os avisos e sinalizações;</li>
+            <li>Durante o uso dos equipamentos do laboratório, é obrigatória a retirada de acessórios (anéis, correntes, brincos, relógios, entre outros) e cabelos longos devem ser amarrados;</li>
+            <li>É proibido ligar qualquer equipamento e/ou máquina sem autorização do coordenador do estágio ou dos estagiários.</li>
+          </ol>
+        </div>
+
+        <a href="#inicio" class="scroll-top-arrow" aria-label="Voltar ao topo">↑</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 5: FOOTER / AGENDAMENTO -->
+  <footer id="agendar" class="footer-section">
+    <div class="container">
+      <div class="footer-top">
+        <img src="img/logo-completa-branca.png" alt="IFMAKER" class="footer-logo-img">
+        
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">
+            <img src="img/Instagram - Logo.png" alt="Instagram">
+          </a>
+          <a href="#" aria-label="YouTube">
+            <img src="img/youtube - logo.png" alt="YouTube">
+          </a>
+          <a href="#" aria-label="Facebook">
+            <img src="img/Facebook - logo.png" alt="Facebook">
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-cta">
+          <h2>AGENDE UMA<br>VISITA OU RESERVE<br>O LABORATÓRIO</h2>
+          <a href="agendamento.html" class="btn-outline">AGENDAR | RESERVAR</a>
+        </div>
+
+        <div class="footer-info">
+          <p>(18) 12345-6789</p>
+          <p>Laboratório de fabricação e prototipagem</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>IFMAKER: Direitos Reservados</span>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
